@@ -1,87 +1,276 @@
+
 import os
+import re
+from functools import lru_cache
+
+from dotenv import load_dotenv
 from pymongo import MongoClient
 from sentence_transformers import SentenceTransformer
-from dotenv import load_dotenv
 
-load_dotenv()
+# --------------------------------------------------
+# CONFIGURATION
+# --------------------------------------------------
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(BASE, ".env"))
 
 MONGODB_URI = os.getenv("MONGODB_URI")
-DB_NAME     = os.getenv("DB_NAME", "bibliosearch")
+DB_NAME = os.getenv("DB_NAME", "bibliosearch")
+COLLECTION_NAME = os.getenv("COLLECTION_NAME", "books")
+MODEL_NAME = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
+INDEX_NAME = os.getenv("VECTOR_INDEX", "book_vector_index")
 
-client     = MongoClient(MONGODB_URI)
-collection = client[DB_NAME]["books"]
+if not MONGODB_URI:
+    raise RuntimeError("MONGODB_URI is missing from backend/.env")
 
-print("Loading embedding model...")
-model = SentenceTransformer("all-MiniLM-L6-v2")
-print("Model ready.")
+client = MongoClient(MONGODB_URI, serverSelectionTimeoutMS=20000)
+collection = client[DB_NAME][COLLECTION_NAME]
 
-def search_books(query: str, filters: dict = {}, top_k: int = 10):
-    query_embedding = model.encode(query).tolist()
 
-    # ── Build metadata filter ──────────────────────────────────
-    meta_filter = {}
+# Load the embedding model once and reuse it.
+@lru_cache(maxsize=1)
+def get_model():
+    print("Loading embedding model...", flush=True)
+    model = SentenceTransformer(MODEL_NAME)
+    print("Embedding model ready.", flush=True)
+    return model
 
-    if filters.get("genre"):
-        meta_filter["genre"] = {"$in": filters["genre"]}
 
-    if filters.get("reading_level"):
-        meta_filter["reading_level"] = filters["reading_level"]
+# --------------------------------------------------
+# BUILD METADATA FILTER
+# --------------------------------------------------
 
-    if filters.get("language"):
-        meta_filter["language"] = filters["language"]
+def build_filter(
+    genres=None,
+    author=None,
+    year_min=None,
+    year_max=None,
+    reading_levels=None,
+    keywords=None,
+    title=None
+):
+    conditions = []
 
-    if filters.get("year_min") or filters.get("year_max"):
-        meta_filter["year_published"] = {}
-        if filters.get("year_min"):
-            meta_filter["year_published"]["$gte"] = int(filters["year_min"])
-        if filters.get("year_max"):
-            meta_filter["year_published"]["$lte"] = int(filters["year_max"])
+    # Multiple genres: OR within genre.
+    if genres:
+        conditions.append({"genre": {"$in": genres}})
 
-    if filters.get("author"):
-        meta_filter["author"] = {"$regex": filters["author"], "$options": "i"}
+    # One selected author.
+    if author:
+        conditions.append({"author": {"$eq": author}})
 
-    # ── Build pipeline ────────────────────────────────────────
-    vector_search = {
-        "$vectorSearch": {
-            "index":       "book_vector_index",
-            "path":        "embedding",
-            "queryVector": query_embedding,
-            "numCandidates": 200,
-            "limit":       top_k * 3,  # fetch more, deduplicate by book below
+    # Publication year range.
+    year_filter = {}
+
+    if year_min is not None:
+        year_filter["$gte"] = year_min
+
+    if year_max is not None:
+        year_filter["$lte"] = year_max
+
+    if year_filter:
+        conditions.append({"year_published": year_filter})
+
+    # Multiple reading levels: OR within reading level.
+    if reading_levels:
+        conditions.append({
+            "reading_level": {"$in": reading_levels}
+        })
+
+    # Match any selected keyword.
+    if keywords:
+        conditions.append({
+            "keywords": {"$in": keywords}
+        })
+
+    # Exact title filter.
+    if title:
+        conditions.append({"book_title": {"$eq": title}})
+
+    if not conditions:
+        return None
+
+    if len(conditions) == 1:
+        return conditions[0]
+
+    return {"$and": conditions}
+
+
+# --------------------------------------------------
+# FORMAT RESULTS
+# --------------------------------------------------
+
+def format_result(document, score=None):
+    return {
+        "book_id": document.get("book_id"),
+        "book_title": document.get("book_title"),
+        "author": document.get("author"),
+        "genre": document.get("genre"),
+        "year_published": document.get("year_published"),
+        "reading_level": document.get("reading_level"),
+        "language": document.get("language"),
+        "description": document.get("description"),
+        "keywords": document.get("keywords", []),
+        "chunk_text": document.get("chunk_text"),
+        "chunk_index": document.get("chunk_index"),
+        "score": score
+    }
+
+
+# --------------------------------------------------
+# EXACT TITLE SEARCH
+# --------------------------------------------------
+
+def search_by_title(title, filters=None, top_k=10):
+    filters = filters or {}
+
+    metadata_filter = build_filter(
+        genres=filters.get("genres"),
+        author=filters.get("author"),
+        year_min=filters.get("year_min"),
+        year_max=filters.get("year_max"),
+        reading_levels=filters.get("reading_levels"),
+        keywords=filters.get("keywords")
+    )
+
+    # Escape title text so it is treated literally.
+    title_condition = {
+        "book_title": {
+            "$regex": "^" + re.escape(title.strip()) + "$",
+            "$options": "i"
         }
     }
 
-    if meta_filter:
-        vector_search["$vectorSearch"]["filter"] = meta_filter
+    if metadata_filter:
+        mongo_filter = {
+            "$and": [metadata_filter, title_condition]
+        }
+    else:
+        mongo_filter = title_condition
+
+    cursor = collection.find(mongo_filter).sort(
+        [("chunk_index", 1)]
+    )
+
+    results = []
+    seen = set()
+
+    for document in cursor:
+        book_id = document.get("book_id") or document.get("book_title")
+
+        if book_id in seen:
+            continue
+
+        seen.add(book_id)
+        results.append(format_result(document))
+
+        if len(results) >= top_k:
+            break
+
+    return results
+
+
+# --------------------------------------------------
+# SEMANTIC SEARCH
+# --------------------------------------------------
+
+def search_books(
+    query,
+    filters=None,
+    top_k=10
+):
+    filters = filters or {}
+    query = (query or "").strip()
+
+    top_k = max(1, min(int(top_k), 100))
+
+    # Title-only search does not require vector embeddings.
+    if not query:
+        if filters.get("title"):
+            return search_by_title(
+                filters["title"],
+                filters,
+                top_k
+            )
+        raise ValueError("Enter a semantic query or a book title.")
+
+    model = get_model()
+
+    query_vector = model.encode(
+        query,
+        convert_to_numpy=True
+    ).tolist()
+
+    metadata_filter = build_filter(
+        genres=filters.get("genres"),
+        author=filters.get("author"),
+        year_min=filters.get("year_min"),
+        year_max=filters.get("year_max"),
+        reading_levels=filters.get("reading_levels"),
+        keywords=filters.get("keywords"),
+        title=filters.get("title")
+    )
+
+    # Retrieve more chunks than books because multiple chunks
+    # can belong to the same book.
+    candidate_limit = max(top_k * 10, 100)
+
+    vector_stage = {
+        "$vectorSearch": {
+            "index": INDEX_NAME,
+            "path": "embedding",
+            "queryVector": query_vector,
+            "numCandidates": min(candidate_limit * 10, 10000),
+            "limit": candidate_limit
+        }
+    }
+
+    if metadata_filter:
+        vector_stage["$vectorSearch"]["filter"] = metadata_filter
 
     pipeline = [
-        vector_search,
+        vector_stage,
         {
             "$project": {
-                "book_title":    1,
-                "author":        1,
-                "genre":         1,
-                "year_published":1,
-                "language":      1,
+                "_id": 0,
+                "book_id": 1,
+                "book_title": 1,
+                "author": 1,
+                "genre": 1,
+                "year_published": 1,
                 "reading_level": 1,
-                "chunk_text":    1,
-                "score": {"$meta": "vectorSearchScore"},
+                "language": 1,
+                "description": 1,
+                "keywords": 1,
+                "chunk_text": 1,
+                "chunk_index": 1,
+                "score": {"$meta": "vectorSearchScore"}
             }
         }
     ]
 
-    results = list(collection.aggregate(pipeline))
+    documents = list(collection.aggregate(pipeline))
 
-    # ── Deduplicate: one result per book, best chunk wins ──────
-    seen   = {}
-    unique = []
-    for r in results:
-        title = r["book_title"]
-        if title not in seen:
-            seen[title] = True
-            r["_id"] = str(r["_id"])
-            unique.append(r)
-        if len(unique) >= top_k:
+    # Keep the highest-ranked chunk for each book.
+    results = []
+    seen_books = set()
+
+    for document in documents:
+        book_id = document.get("book_id") or document.get("book_title")
+
+        if book_id in seen_books:
+            continue
+
+        seen_books.add(book_id)
+
+        results.append(
+            format_result(
+                document,
+                score=document.get("score")
+            )
+        )
+
+        if len(results) >= top_k:
             break
 
-    return unique
+    return results

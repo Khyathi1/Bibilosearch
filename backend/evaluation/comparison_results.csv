@@ -1,0 +1,21 @@
+query_id,query,system,recall_at_5,mrr_at_10,ndcg_at_10,median_latency_ms
+Q1,Exploring ancient civilizations and discovering hidden secrets,BM25,0.05,1.0,1.0,1.352399936877191
+Q1,Exploring ancient civilizations and discovering hidden secrets,Dense,0.05,1.0,0.933745776545611,66.03640003595501
+Q2,A dangerous wilderness journey involving survival and adventure,BM25,0.05,1.0,1.0,1.232299953699112
+Q2,A dangerous wilderness journey involving survival and adventure,Dense,0.05,1.0,0.9305687780632227,65.25370001327246
+Q3,"Artificial intelligence, robotics, and computing technology",BM25,0.05,1.0,1.0,0.963500002399087
+Q3,"Artificial intelligence, robotics, and computing technology",Dense,0.05,1.0,1.0,66.85569998808205
+Q4,"A mystery involving missing records, hidden clues, and investigation",BM25,0.1,1.0,1.0,1.5699999639764428
+Q4,"A mystery involving missing records, hidden clues, and investigation",Dense,0.1,1.0,1.0,70.84099994972348
+Q5,"Political power, governance, diplomacy, and leadership",BM25,0.05,1.0,1.0,0.9498998988419771
+Q5,"Political power, governance, diplomacy, and leadership",Dense,0.05,1.0,1.0,63.825300079770386
+Q6,Magical kingdoms and mythical creatures in a fantasy world,BM25,0.1,1.0,1.0,1.2747000437229872
+Q6,Magical kingdoms and mythical creatures in a fantasy world,Dense,0.1,1.0,1.0,63.94360004924238
+Q7,"Relationships, family, and forbidden love",BM25,0.05,1.0,1.0,0.9331000037491322
+Q7,"Relationships, family, and forbidden love",Dense,0.05,1.0,1.0,64.26090002059937
+Q8,"Historical empires, ancient societies, and cultural history",BM25,0.1,1.0,1.0,1.7333999276161194
+Q8,"Historical empires, ancient societies, and cultural history",Dense,0.1,1.0,1.0,66.163600073196
+Q9,"Scientific discoveries involving astronomy, biology, and ecology",BM25,0.1,1.0,1.0,1.8249000422656536
+Q9,"Scientific discoveries involving astronomy, biology, and ecology",Dense,0.1,1.0,1.0,64.98489994555712
+Q10,"Ocean exploration, coastal towns, and marine wildlife",BM25,0.05,1.0,0.9305687780632227,1.5350999310612679
+Q10,"Ocean exploration, coastal towns, and marine wildlife",Dense,0.05,1.0,1.0,67.62270000763237
