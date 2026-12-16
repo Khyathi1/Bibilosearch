@@ -16,7 +16,7 @@ Search 110 classic books by meaning, theme, or feeling — not just keywords.
 
 ---
 
-# BiblioSearch
+BiblioSearch
 
 BiblioSearch is a full-stack semantic book search application. It embeds natural-language queries with a local Sentence Transformers model, searches chunk embeddings in MongoDB Atlas Vector Search, and presents the best matching book with its metadata and source excerpt.
 
@@ -69,12 +69,6 @@ The repository includes a React interface, a FastAPI backend, a synthetic 1,000-
 | Vector Search | Atlas Vector Search | Cosine similarity over 384-dim embeddings |
 | Embeddings | `all-MiniLM-L6-v2` | Local, free, no API key needed |
 
-
-# BiblioSearch
-
-BiblioSearch is a full-stack semantic book search application. It embeds natural-language queries with a local Sentence Transformers model, searches chunk embeddings in MongoDB Atlas Vector Search, and presents the best matching book with its metadata and source excerpt.
-
-The repository includes a React interface, a FastAPI backend, a synthetic 1,000-book test corpus, ingestion tooling, and retrieval evaluation scripts.
 
 ## Features
 
