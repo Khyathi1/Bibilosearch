@@ -1,0 +1,82 @@
+{
+    "Q1": {
+        "query": "Exploring ancient civilizations and discovering hidden secrets",
+        "target_keywords": [
+            "ancient civilizations",
+            "exploration",
+            "discovery"
+        ]
+    },
+    "Q2": {
+        "query": "A dangerous wilderness journey involving survival and adventure",
+        "target_keywords": [
+            "survival",
+            "adventure",
+            "forests"
+        ]
+    },
+    "Q3": {
+        "query": "Artificial intelligence, robotics, and computing technology",
+        "target_keywords": [
+            "artificial intelligence",
+            "robotics",
+            "computing"
+        ]
+    },
+    "Q4": {
+        "query": "A mystery involving missing records, hidden clues, and investigation",
+        "target_keywords": [
+            "missing records",
+            "hidden clues",
+            "investigation"
+        ]
+    },
+    "Q5": {
+        "query": "Political power, governance, diplomacy, and leadership",
+        "target_keywords": [
+            "governance",
+            "diplomacy",
+            "leadership"
+        ]
+    },
+    "Q6": {
+        "query": "Magical kingdoms and mythical creatures in a fantasy world",
+        "target_keywords": [
+            "ancient magic",
+            "enchanted kingdoms",
+            "mythical creatures"
+        ]
+    },
+    "Q7": {
+        "query": "Relationships, family, and forbidden love",
+        "target_keywords": [
+            "relationships",
+            "family",
+            "inequality"
+        ]
+    },
+    "Q8": {
+        "query": "Historical empires, ancient societies, and cultural history",
+        "target_keywords": [
+            "ancient civilizations",
+            "cultural history",
+            "historical"
+        ]
+    },
+    "Q9": {
+        "query": "Scientific discoveries involving astronomy, biology, and ecology",
+        "target_keywords": [
+            "astronomy",
+            "biology",
+            "ecology"
+        ]
+    },
+    "Q10": {
+        "query": "Ocean exploration, coastal towns, and marine wildlife",
+        "target_keywords": [
+            "oceans",
+            "coastal towns",
+            "wildlife"
+        ]
+    }
+}

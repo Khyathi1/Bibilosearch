@@ -1,0 +1,1242 @@
+{
+    "Q1_BM25": [
+        {
+            "rank": 1,
+            "book_id": "SYN0545",
+            "book_title": "The Hidden Promise of Europa (0545)",
+            "score": 13.153809316101183
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0485",
+            "book_title": "The Hidden Labyrinth of Meridian (0485)",
+            "score": 13.138897259563375
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0925",
+            "book_title": "The Hidden River of Meridian (0925)",
+            "score": 13.137983543289742
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0105",
+            "book_title": "The Hidden Planet of Ash Valley (0105)",
+            "score": 13.13105278102033
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0605",
+            "book_title": "The Electric Machine of Europa (0605)",
+            "score": 11.548294448357812
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0225",
+            "book_title": "The Distant Garden of Europa (0225)",
+            "score": 11.542460670460477
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0825",
+            "book_title": "The Fragile Machine of Meridian (0825)",
+            "score": 11.542460670460477
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0905",
+            "book_title": "The Silent Lantern of Europa (0905)",
+            "score": 11.542460670460477
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0125",
+            "book_title": "The Silent Signal of Glass Mountain (0125)",
+            "score": 11.536633282784518
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0325",
+            "book_title": "The Northern Promise of Glass Mountain (0325)",
+            "score": 11.536633282784518
+        }
+    ],
+    "Q1_Dense": [
+        {
+            "rank": 1,
+            "book_id": "SYN0485",
+            "book_title": "The Hidden Labyrinth of Meridian (0485)",
+            "score": 0.8097125887870789
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0405",
+            "book_title": "The Uncharted Map of Orion (0405)",
+            "score": 0.7924774885177612
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0925",
+            "book_title": "The Hidden River of Meridian (0925)",
+            "score": 0.7879041433334351
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0105",
+            "book_title": "The Hidden Planet of Ash Valley (0105)",
+            "score": 0.787798285484314
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0345",
+            "book_title": "The Endless Library of Meridian (0345)",
+            "score": 0.7780054807662964
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0905",
+            "book_title": "The Silent Lantern of Europa (0905)",
+            "score": 0.7739626169204712
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0601",
+            "book_title": "The Hidden Labyrinth of Meridian (0601)",
+            "score": 0.7733595371246338
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0545",
+            "book_title": "The Hidden Promise of Europa (0545)",
+            "score": 0.7729612588882446
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0504",
+            "book_title": "The Secret River of Meridian (0504)",
+            "score": 0.7729149460792542
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0721",
+            "book_title": "The Hidden Planet of Ash Valley (0721)",
+            "score": 0.7692267894744873
+        }
+    ],
+    "Q2_BM25": [
+        {
+            "rank": 1,
+            "book_id": "SYN0041",
+            "book_title": "The Silent Equation of Meridian (0041)",
+            "score": 16.59471896274355
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0741",
+            "book_title": "The Silent Compass of the Northern Isles (0741)",
+            "score": 16.574644596182285
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0421",
+            "book_title": "The Brilliant Equation of New Carthage (0421)",
+            "score": 16.559042064602735
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0861",
+            "book_title": "The Uncharted Equation of Glass Mountain (0861)",
+            "score": 16.559042064602735
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0681",
+            "book_title": "The Crimson Covenant of the Northern Isles (0681)",
+            "score": 16.54464700457941
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0921",
+            "book_title": "The Endless Signal of Ash Valley (0921)",
+            "score": 16.522474704149587
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0221",
+            "book_title": "The Vanishing Witness of Europa (0221)",
+            "score": 15.439732928608242
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0561",
+            "book_title": "The Golden Covenant of New Carthage (0561)",
+            "score": 15.439732928608242
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0121",
+            "book_title": "The Secret Planet of the Cedar City (0121)",
+            "score": 15.434527697841759
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0361",
+            "book_title": "The Electric Witness of New Carthage (0361)",
+            "score": 15.378283734868262
+        }
+    ],
+    "Q2_Dense": [
+        {
+            "rank": 1,
+            "book_id": "SYN0921",
+            "book_title": "The Endless Signal of Ash Valley (0921)",
+            "score": 0.7852641344070435
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0861",
+            "book_title": "The Uncharted Equation of Glass Mountain (0861)",
+            "score": 0.7703949213027954
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0033",
+            "book_title": "The Fragile Compass of Ash Valley (0033)",
+            "score": 0.7675485610961914
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0041",
+            "book_title": "The Silent Equation of Meridian (0041)",
+            "score": 0.7672088146209717
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0021",
+            "book_title": "The Brilliant Promise of the Blue Coast (0021)",
+            "score": 0.7642036080360413
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0481",
+            "book_title": "The Northern Planet of Glass Mountain (0481)",
+            "score": 0.7636041641235352
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0513",
+            "book_title": "The Fragile Labyrinth of Ash Valley (0513)",
+            "score": 0.7635484337806702
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0787",
+            "book_title": "The Electric Voyage of Glass Mountain (0787)",
+            "score": 0.7624838352203369
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0501",
+            "book_title": "The Brilliant Labyrinth of Orion (0501)",
+            "score": 0.7617491483688354
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0381",
+            "book_title": "The Endless Labyrinth of Glass Mountain (0381)",
+            "score": 0.760942816734314
+        }
+    ],
+    "Q3_BM25": [
+        {
+            "rank": 1,
+            "book_id": "SYN0883",
+            "book_title": "The Endless Witness of New Carthage (0883)",
+            "score": 14.64213671262448
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0963",
+            "book_title": "The Electric Equation of the Old Harbor (0963)",
+            "score": 14.607713787867254
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0983",
+            "book_title": "The Fragile Map of the Northern Isles (0983)",
+            "score": 14.606951405831044
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0763",
+            "book_title": "The Brilliant River of New Carthage (0763)",
+            "score": 14.400561621782346
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0203",
+            "book_title": "The Crimson Ocean of Orion (0203)",
+            "score": 14.398377484760147
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0163",
+            "book_title": "The Hidden Ocean of Europa (0163)",
+            "score": 14.392052999109659
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0583",
+            "book_title": "The Uncharted Kingdom of Meridian (0583)",
+            "score": 14.392052999109659
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0614",
+            "book_title": "The Vanishing Signal of Ash Valley (0614)",
+            "score": 13.71221882327457
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0854",
+            "book_title": "The Fragile Compass of Orion (0854)",
+            "score": 13.71221882327457
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0514",
+            "book_title": "The Silent Signal of the Cedar City (0514)",
+            "score": 13.705117062692494
+        }
+    ],
+    "Q3_Dense": [
+        {
+            "rank": 1,
+            "book_id": "SYN0174",
+            "book_title": "The Forgotten Planet of Meridian (0174)",
+            "score": 0.6874309778213501
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0034",
+            "book_title": "The Silent Ocean of New Carthage (0034)",
+            "score": 0.6873058080673218
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0474",
+            "book_title": "The Whispering Machine of New Carthage (0474)",
+            "score": 0.6844650506973267
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0934",
+            "book_title": "The Vanishing Garden of the Blue Coast (0934)",
+            "score": 0.6783750057220459
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0614",
+            "book_title": "The Vanishing Signal of Ash Valley (0614)",
+            "score": 0.6773653626441956
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0014",
+            "book_title": "The Hidden Library of Orion (0014)",
+            "score": 0.6757760047912598
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0734",
+            "book_title": "The Vanishing Lantern of Europa (0734)",
+            "score": 0.6746799349784851
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0254",
+            "book_title": "The Northern Lantern of Meridian (0254)",
+            "score": 0.6735596656799316
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0074",
+            "book_title": "The Hidden Covenant of the Old Harbor (0074)",
+            "score": 0.6724743843078613
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0114",
+            "book_title": "The Brilliant Promise of Meridian (0114)",
+            "score": 0.6719849109649658
+        }
+    ],
+    "Q4_BM25": [
+        {
+            "rank": 1,
+            "book_id": "SYN0162",
+            "book_title": "The Hidden Voyage of the Northern Isles (0162)",
+            "score": 26.64578093076641
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0702",
+            "book_title": "The Crimson Signal of Glass Mountain (0702)",
+            "score": 26.51551050323487
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0582",
+            "book_title": "The Silent Memory of Europa (0582)",
+            "score": 26.486941009273306
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0822",
+            "book_title": "The Whispering Compass of the Northern Isles (0822)",
+            "score": 26.475173842903732
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0502",
+            "book_title": "The Fragile Compass of Ash Valley (0502)",
+            "score": 26.44183353573146
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0002",
+            "book_title": "The Northern Kingdom of Meridian (0002)",
+            "score": 26.42455012129711
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0482",
+            "book_title": "The Secret Garden of Ash Valley (0482)",
+            "score": 26.41076497679711
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0182",
+            "book_title": "The Endless Witness of New Carthage (0182)",
+            "score": 26.407884937440375
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0142",
+            "book_title": "The Vanishing Garden of the Northern Isles (0142)",
+            "score": 26.393489498782387
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0422",
+            "book_title": "The Fragile Map of the Cedar City (0422)",
+            "score": 26.381498194322123
+        }
+    ],
+    "Q4_Dense": [
+        {
+            "rank": 1,
+            "book_id": "SYN0662",
+            "book_title": "The Hidden Library of the Cedar City (0662)",
+            "score": 0.7878944873809814
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0902",
+            "book_title": "The Hidden Map of Glass Mountain (0902)",
+            "score": 0.772398829460144
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0742",
+            "book_title": "The Hidden Lantern of the Blue Coast (0742)",
+            "score": 0.7716031074523926
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0702",
+            "book_title": "The Crimson Signal of Glass Mountain (0702)",
+            "score": 0.7682594060897827
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0162",
+            "book_title": "The Hidden Voyage of the Northern Isles (0162)",
+            "score": 0.7673771381378174
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0862",
+            "book_title": "The Forgotten Kingdom of Europa (0862)",
+            "score": 0.7648510336875916
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0882",
+            "book_title": "The Northern River of the Old Harbor (0882)",
+            "score": 0.7643606662750244
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0582",
+            "book_title": "The Silent Memory of Europa (0582)",
+            "score": 0.7595815658569336
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0942",
+            "book_title": "The Forgotten Machine of Orion (0942)",
+            "score": 0.7595526576042175
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0222",
+            "book_title": "The Crimson Garden of the Cedar City (0222)",
+            "score": 0.7594294548034668
+        }
+    ],
+    "Q5_BM25": [
+        {
+            "rank": 1,
+            "book_id": "SYN0938",
+            "book_title": "The Crimson Equation of Europa (0938)",
+            "score": 12.956856579514161
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0418",
+            "book_title": "The Hidden Signal of Meridian (0418)",
+            "score": 12.955783570423993
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0238",
+            "book_title": "The Midnight Machine of Meridian (0238)",
+            "score": 12.942435154957225
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0378",
+            "book_title": "The Vanishing River of the Cedar City (0378)",
+            "score": 12.942435154957225
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0158",
+            "book_title": "The Vanishing Lantern of Glass Mountain (0158)",
+            "score": 12.932721240379585
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0978",
+            "book_title": "The Crimson Witness of the Cedar City (0978)",
+            "score": 12.932721240379585
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0258",
+            "book_title": "The Whispering Covenant of the Northern Isles (0258)",
+            "score": 12.929116292066938
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0438",
+            "book_title": "The Vanishing Planet of the Cedar City (0438)",
+            "score": 12.929116292066938
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0658",
+            "book_title": "The Midnight Compass of the Cedar City (0658)",
+            "score": 12.929116292066938
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0678",
+            "book_title": "The Endless Ocean of Ash Valley (0678)",
+            "score": 12.929116292066938
+        }
+    ],
+    "Q5_Dense": [
+        {
+            "rank": 1,
+            "book_id": "SYN0418",
+            "book_title": "The Hidden Signal of Meridian (0418)",
+            "score": 0.759197473526001
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0118",
+            "book_title": "The Midnight Library of Glass Mountain (0118)",
+            "score": 0.749701976776123
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0958",
+            "book_title": "The Electric Promise of Orion (0958)",
+            "score": 0.7478557825088501
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0938",
+            "book_title": "The Crimson Equation of Europa (0938)",
+            "score": 0.7468703985214233
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0238",
+            "book_title": "The Midnight Machine of Meridian (0238)",
+            "score": 0.7425966858863831
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0158",
+            "book_title": "The Vanishing Lantern of Glass Mountain (0158)",
+            "score": 0.7384774684906006
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0438",
+            "book_title": "The Vanishing Planet of the Cedar City (0438)",
+            "score": 0.7381812334060669
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0318",
+            "book_title": "The Whispering Compass of Orion (0318)",
+            "score": 0.7373384833335876
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0758",
+            "book_title": "The Secret Map of New Carthage (0758)",
+            "score": 0.7331451177597046
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0658",
+            "book_title": "The Midnight Compass of the Cedar City (0658)",
+            "score": 0.7306175231933594
+        }
+    ],
+    "Q6_BM25": [
+        {
+            "rank": 1,
+            "book_id": "SYN0584",
+            "book_title": "The Hidden Covenant of the Cedar City (0584)",
+            "score": 26.64034656288842
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0984",
+            "book_title": "The Secret Compass of Europa (0984)",
+            "score": 26.64034656288842
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0044",
+            "book_title": "The Forgotten Library of the Old Harbor (0044)",
+            "score": 26.610483772120524
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0444",
+            "book_title": "The Brilliant Memory of Orion (0444)",
+            "score": 26.247172296159086
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0704",
+            "book_title": "The Hidden Memory of New Carthage (0704)",
+            "score": 26.247172296159086
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0424",
+            "book_title": "The Uncharted Signal of Meridian (0424)",
+            "score": 26.23608967173612
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0184",
+            "book_title": "The Vanishing Witness of the Cedar City (0184)",
+            "score": 26.232271396145496
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0544",
+            "book_title": "The Northern Garden of the Northern Isles (0544)",
+            "score": 26.232271396145496
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0524",
+            "book_title": "The Brilliant Ocean of Ash Valley (0524)",
+            "score": 26.232086282941346
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0344",
+            "book_title": "The Electric Map of Meridian (0344)",
+            "score": 26.220166617017842
+        }
+    ],
+    "Q6_Dense": [
+        {
+            "rank": 1,
+            "book_id": "SYN0564",
+            "book_title": "The Crimson Equation of Meridian (0564)",
+            "score": 0.8370542526245117
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0804",
+            "book_title": "The Northern Garden of Meridian (0804)",
+            "score": 0.825101375579834
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0864",
+            "book_title": "The Endless Lantern of Orion (0864)",
+            "score": 0.8205938339233398
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0484",
+            "book_title": "The Uncharted Kingdom of the Old Harbor (0484)",
+            "score": 0.8201075196266174
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0444",
+            "book_title": "The Brilliant Memory of Orion (0444)",
+            "score": 0.818760335445404
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0764",
+            "book_title": "The Golden Planet of Glass Mountain (0764)",
+            "score": 0.8170727491378784
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0684",
+            "book_title": "The Uncharted Library of Europa (0684)",
+            "score": 0.8111457824707031
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0524",
+            "book_title": "The Brilliant Ocean of Ash Valley (0524)",
+            "score": 0.8088781833648682
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0284",
+            "book_title": "The Fragile Planet of Orion (0284)",
+            "score": 0.8072059154510498
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0544",
+            "book_title": "The Northern Garden of the Northern Isles (0544)",
+            "score": 0.8055649995803833
+        }
+    ],
+    "Q7_BM25": [
+        {
+            "rank": 1,
+            "book_id": "SYN0286",
+            "book_title": "The Electric River of New Carthage (0286)",
+            "score": 12.935772035757367
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0766",
+            "book_title": "The Golden Lantern of Ash Valley (0766)",
+            "score": 12.935772035757367
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0226",
+            "book_title": "The Electric Promise of the Old Harbor (0226)",
+            "score": 12.930348709605079
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0786",
+            "book_title": "The Whispering Library of the Blue Coast (0786)",
+            "score": 12.930348709605079
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0046",
+            "book_title": "The Golden Voyage of the Cedar City (0046)",
+            "score": 12.929116292066938
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0406",
+            "book_title": "The Vanishing Map of New Carthage (0406)",
+            "score": 12.929116292066938
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0126",
+            "book_title": "The Uncharted Compass of the Old Harbor (0126)",
+            "score": 12.922467911287617
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0246",
+            "book_title": "The Northern Lantern of the Blue Coast (0246)",
+            "score": 12.922467911287617
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0306",
+            "book_title": "The Electric Compass of the Old Harbor (0306)",
+            "score": 12.922467911287617
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0826",
+            "book_title": "The Fragile Witness of Ash Valley (0826)",
+            "score": 12.922467911287617
+        }
+    ],
+    "Q7_Dense": [
+        {
+            "rank": 1,
+            "book_id": "SYN0346",
+            "book_title": "The Electric Covenant of Europa (0346)",
+            "score": 0.6712193489074707
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0126",
+            "book_title": "The Uncharted Compass of the Old Harbor (0126)",
+            "score": 0.6688638925552368
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0386",
+            "book_title": "The Secret Voyage of the Old Harbor (0386)",
+            "score": 0.6684514284133911
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0066",
+            "book_title": "The Whispering Map of Orion (0066)",
+            "score": 0.6647291779518127
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0186",
+            "book_title": "The Crimson Labyrinth of Meridian (0186)",
+            "score": 0.6637983918190002
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0206",
+            "book_title": "The Golden Signal of Glass Mountain (0206)",
+            "score": 0.6618620157241821
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0046",
+            "book_title": "The Golden Voyage of the Cedar City (0046)",
+            "score": 0.6615580320358276
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0266",
+            "book_title": "The Golden Signal of New Carthage (0266)",
+            "score": 0.6609576940536499
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0146",
+            "book_title": "The Uncharted Memory of Glass Mountain (0146)",
+            "score": 0.6574357748031616
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0746",
+            "book_title": "The Golden Labyrinth of the Northern Isles (0746)",
+            "score": 0.6574183702468872
+        }
+    ],
+    "Q8_BM25": [
+        {
+            "rank": 1,
+            "book_id": "SYN0525",
+            "book_title": "The Distant Promise of New Carthage (0525)",
+            "score": 15.274261716479913
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0605",
+            "book_title": "The Electric Machine of Europa (0605)",
+            "score": 15.25300366792777
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0825",
+            "book_title": "The Fragile Machine of Meridian (0825)",
+            "score": 15.245200091635986
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0125",
+            "book_title": "The Silent Signal of Glass Mountain (0125)",
+            "score": 15.23740501366888
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0405",
+            "book_title": "The Uncharted Map of Orion (0405)",
+            "score": 15.23740501366888
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0885",
+            "book_title": "The Crimson River of Glass Mountain (0885)",
+            "score": 15.23740501366888
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0165",
+            "book_title": "The Silent Witness of New Carthage (0165)",
+            "score": 15.229618419776722
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0485",
+            "book_title": "The Hidden Labyrinth of Meridian (0485)",
+            "score": 15.229618419776722
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0645",
+            "book_title": "The Fragile Map of Europa (0645)",
+            "score": 15.229618419776722
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0945",
+            "book_title": "The Midnight Voyage of New Carthage (0945)",
+            "score": 15.229618419776722
+        }
+    ],
+    "Q8_Dense": [
+        {
+            "rank": 1,
+            "book_id": "SYN0345",
+            "book_title": "The Endless Library of Meridian (0345)",
+            "score": 0.7436433434486389
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0405",
+            "book_title": "The Uncharted Map of Orion (0405)",
+            "score": 0.7418407201766968
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0885",
+            "book_title": "The Crimson River of Glass Mountain (0885)",
+            "score": 0.7391165494918823
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0985",
+            "book_title": "The Endless Signal of Meridian (0985)",
+            "score": 0.7348818778991699
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0305",
+            "book_title": "The Northern Planet of the Old Harbor (0305)",
+            "score": 0.7331580519676208
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0605",
+            "book_title": "The Electric Machine of Europa (0605)",
+            "score": 0.7328743934631348
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0825",
+            "book_title": "The Fragile Machine of Meridian (0825)",
+            "score": 0.7327810525894165
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0545",
+            "book_title": "The Hidden Promise of Europa (0545)",
+            "score": 0.7296288013458252
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0925",
+            "book_title": "The Hidden River of Meridian (0925)",
+            "score": 0.7291160821914673
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0005",
+            "book_title": "The Brilliant River of Europa (0005)",
+            "score": 0.7278416156768799
+        }
+    ],
+    "Q9_BM25": [
+        {
+            "rank": 1,
+            "book_id": "SYN0148",
+            "book_title": "The Hidden Garden of Europa (0148)",
+            "score": 17.17410901529035
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0248",
+            "book_title": "The Secret Library of Meridian (0248)",
+            "score": 17.168327302774983
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0108",
+            "book_title": "The Northern Signal of Meridian (0108)",
+            "score": 17.167481307865934
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0748",
+            "book_title": "The Secret Ocean of Orion (0748)",
+            "score": 17.167481307865934
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0228",
+            "book_title": "The Golden Witness of Ash Valley (0228)",
+            "score": 17.16357723120306
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0328",
+            "book_title": "The Hidden Map of Meridian (0328)",
+            "score": 17.16357723120306
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0368",
+            "book_title": "The Midnight Machine of Ash Valley (0368)",
+            "score": 17.16357723120306
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0508",
+            "book_title": "The Northern Kingdom of the Old Harbor (0508)",
+            "score": 17.16357723120306
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0528",
+            "book_title": "The Midnight Labyrinth of Orion (0528)",
+            "score": 17.16357723120306
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0868",
+            "book_title": "The Whispering River of the Old Harbor (0868)",
+            "score": 17.16357723120306
+        }
+    ],
+    "Q9_Dense": [
+        {
+            "rank": 1,
+            "book_id": "SYN0108",
+            "book_title": "The Northern Signal of Meridian (0108)",
+            "score": 0.7870867252349854
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0808",
+            "book_title": "The Forgotten Machine of the Blue Coast (0808)",
+            "score": 0.7844127416610718
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0308",
+            "book_title": "The Crimson Compass of Orion (0308)",
+            "score": 0.7825120687484741
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0348",
+            "book_title": "The Endless Garden of the Cedar City (0348)",
+            "score": 0.7815864086151123
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0028",
+            "book_title": "The Vanishing Compass of Europa (0028)",
+            "score": 0.7803249359130859
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0588",
+            "book_title": "The Midnight Library of the Blue Coast (0588)",
+            "score": 0.7771003842353821
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0488",
+            "book_title": "The Electric Library of Glass Mountain (0488)",
+            "score": 0.7766561508178711
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0568",
+            "book_title": "The Forgotten Ocean of Glass Mountain (0568)",
+            "score": 0.7747134566307068
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0248",
+            "book_title": "The Secret Library of Meridian (0248)",
+            "score": 0.7742737531661987
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0328",
+            "book_title": "The Hidden Map of Meridian (0328)",
+            "score": 0.7738298773765564
+        }
+    ],
+    "Q10_BM25": [
+        {
+            "rank": 1,
+            "book_id": "SYN0616",
+            "book_title": "The Secret Ocean of the Northern Isles (0616)",
+            "score": 13.710775887727003
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0296",
+            "book_title": "The Electric Lantern of the Cedar City (0296)",
+            "score": 12.886007984727216
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0816",
+            "book_title": "The Electric Labyrinth of New Carthage (0816)",
+            "score": 12.742394496558335
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0316",
+            "book_title": "The Secret Equation of Ash Valley (0316)",
+            "score": 12.734487144467874
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0996",
+            "book_title": "The Distant Planet of the Blue Coast (0996)",
+            "score": 12.726592074746954
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0216",
+            "book_title": "The Northern Equation of the Old Harbor (0216)",
+            "score": 12.709843155080673
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0516",
+            "book_title": "The Midnight Voyage of the Cedar City (0516)",
+            "score": 12.70193247183756
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0881",
+            "book_title": "The Northern Ocean of New Carthage (0881)",
+            "score": 12.391785852073657
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0536",
+            "book_title": "The Endless Map of Glass Mountain (0536)",
+            "score": 10.924012121276718
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0796",
+            "book_title": "The Distant Machine of Orion (0796)",
+            "score": 10.907346937419984
+        }
+    ],
+    "Q10_Dense": [
+        {
+            "rank": 1,
+            "book_id": "SYN0173",
+            "book_title": "The Brilliant Ocean of the Blue Coast (0173)",
+            "score": 0.7901848554611206
+        },
+        {
+            "rank": 2,
+            "book_id": "SYN0613",
+            "book_title": "The Golden Voyage of the Blue Coast (0613)",
+            "score": 0.7837852239608765
+        },
+        {
+            "rank": 3,
+            "book_id": "SYN0216",
+            "book_title": "The Northern Equation of the Old Harbor (0216)",
+            "score": 0.7835158705711365
+        },
+        {
+            "rank": 4,
+            "book_id": "SYN0073",
+            "book_title": "The Crimson Garden of the Cedar City (0073)",
+            "score": 0.7766973376274109
+        },
+        {
+            "rank": 5,
+            "book_id": "SYN0233",
+            "book_title": "The Crimson Library of the Cedar City (0233)",
+            "score": 0.7766565084457397
+        },
+        {
+            "rank": 6,
+            "book_id": "SYN0253",
+            "book_title": "The Endless Kingdom of the Blue Coast (0253)",
+            "score": 0.7761700749397278
+        },
+        {
+            "rank": 7,
+            "book_id": "SYN0333",
+            "book_title": "The Hidden Library of the Old Harbor (0333)",
+            "score": 0.7753137350082397
+        },
+        {
+            "rank": 8,
+            "book_id": "SYN0996",
+            "book_title": "The Distant Planet of the Blue Coast (0996)",
+            "score": 0.767859935760498
+        },
+        {
+            "rank": 9,
+            "book_id": "SYN0153",
+            "book_title": "The Vanishing Lantern of the Old Harbor (0153)",
+            "score": 0.766667366027832
+        },
+        {
+            "rank": 10,
+            "book_id": "SYN0133",
+            "book_title": "The Distant Equation of Orion (0133)",
+            "score": 0.7655757665634155
+        }
+    ]
+}
