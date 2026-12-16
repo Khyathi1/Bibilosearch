@@ -16,9 +16,11 @@ Search 110 classic books by meaning, theme, or feeling — not just keywords.
 
 ---
 
-## Overview
+# BiblioSearch
 
-Bibliosearch is a full-stack RAG (Retrieval-Augmented Generation) application that lets users search through 110 public domain classics using natural language. Instead of matching keywords, it understands the *meaning* behind a query and returns the most semantically relevant passages and books.
+BiblioSearch is a full-stack semantic book search application. It embeds natural-language queries with a local Sentence Transformers model, searches chunk embeddings in MongoDB Atlas Vector Search, and presents the best matching book with its metadata and source excerpt.
+
+The repository includes a React interface, a FastAPI backend, a synthetic 1,000-book test corpus, ingestion tooling, and retrieval evaluation scripts.
 
 | Query | Returns |
 |---|---|
@@ -33,25 +35,25 @@ Bibliosearch is a full-stack RAG (Retrieval-Augmented Generation) application th
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                        React Frontend                        │
-│         Search Bar · Filter Panel · Book Result Cards        │
+│                       React Frontend                        │
+│        Search Bar · Filter Panel · Book Result Cards        │
 └───────────────────────────┬─────────────────────────────────┘
                             │ HTTP POST /search
 ┌───────────────────────────▼─────────────────────────────────┐
-│                      FastAPI Backend                         │
-│              search.py · main.py · CORS enabled              │
+│                     FastAPI Backend                         │
+│                   main.py · CORS enabled                    │
 └───────────────────────────┬─────────────────────────────────┘
                             │
               ┌─────────────▼──────────────┐
-              │   sentence-transformers     │
-              │   all-MiniLM-L6-v2 (local) │
-              │   384-dim embeddings        │
+              │  sentence-transformers     │
+              │  all-MiniLM-L6-v2 (local)  │
+              │  384-dim embeddings        │
               └─────────────┬──────────────┘
                             │ cosine similarity
 ┌───────────────────────────▼─────────────────────────────────┐
-│                  MongoDB Atlas Vector Search                  │
-│         29,281 chunk embeddings · metadata filters           │
-│         genre · year · reading level · author · language     │
+│                MongoDB Atlas Vector Search                  │
+│        29,281 chunk embeddings · metadata filters           │
+│        genre · year · reading level · author · language     │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -66,188 +68,151 @@ Bibliosearch is a full-stack RAG (Retrieval-Augmented Generation) application th
 | Database | MongoDB Atlas M0 | Document storage + vector index |
 | Vector Search | Atlas Vector Search | Cosine similarity over 384-dim embeddings |
 | Embeddings | `all-MiniLM-L6-v2` | Local, free, no API key needed |
-| Book Data | Project Gutenberg | 110 public domain books |
 
----
+
+# BiblioSearch
+
+BiblioSearch is a full-stack semantic book search application. It embeds natural-language queries with a local Sentence Transformers model, searches chunk embeddings in MongoDB Atlas Vector Search, and presents the best matching book with its metadata and source excerpt.
+
+The repository includes a React interface, a FastAPI backend, a synthetic 1,000-book test corpus, ingestion tooling, and retrieval evaluation scripts.
 
 ## Features
 
-- **Semantic search** — understands meaning, not just keywords
-- **29,281 indexed chunks** across 110 books
-- **6 metadata filters** — genre, reading level, year range, author, language
-- **Relevance scoring** — every result shows cosine similarity as a match percentage
-- **Passage previews** — expandable excerpts showing the exact matching text
-- **Zero embedding cost** — all embeddings generated locally, no OpenAI API needed
-- **Free infrastructure** — runs entirely on MongoDB Atlas M0 free tier
+- Semantic search with `all-MiniLM-L6-v2`
+- MongoDB Atlas Vector Search with cosine similarity
+- Exact, case-insensitive book-title lookup
+- Genre, author, year, reading-level, and keyword filters
+- Search results grouped by book, with the highest-ranked matching chunk shown
+- Book details, keywords, descriptions, and "find similar books" support
+- BM25 baseline and dense retrieval evaluation tooling
 
----
+## Technology
 
-## Project Structure
+| Area | Technology |
+| --- | --- |
+| Frontend | React 19, Vite 8, Tailwind CSS 4, Axios, Lucide React |
+| Backend | Python, FastAPI, Uvicorn |
+| Search | MongoDB Atlas Vector Search, Sentence Transformers |
+| Embeddings | `sentence-transformers/all-MiniLM-L6-v2`, 384 dimensions |
+| Baseline retrieval | rank-bm25 |
+| Database | MongoDB / MongoDB Atlas |
 
-```
-bibliosearch/
-│
-├── frontend/                        # React application
-│   └── src/
-│       ├── App.js                   # Main component — search, filters, results
-│       └── App.css                  # Warm bookshop theme
-│
+## Repository Structure
+
+```text
+Bibilosearch-1/
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── BookCover.jsx
+│   │   ├── BookDetailsModal.jsx
+│   │   └── assets/
+│   ├── package.json
+│   └── vite.config.js
 └── backend/
-    ├── main.py                      # FastAPI app — routes and CORS
-    ├── search.py                    # Vector search + metadata filter logic
-    ├── ingest.py                    # Ingestion pipeline: text → chunks → embeddings → MongoDB
-    ├── .env                         # Environment variables (not committed)
-    │
-    ├── books/                       # 110 downloaded .txt files from Gutenberg
-    │
-    └── extractbooks/
-        └── booksdownload.py         # Downloads all books from Project Gutenberg
+    ├── main.py                 # FastAPI application and API routes
+    ├── search.py               # Dense retrieval and metadata filtering
+    ├── bm25_search.py          # BM25 retrieval baseline
+    ├── ingest.py               # Chunking, embedding, and MongoDB ingestion
+    ├── requirements.txt
+    ├── ingestion/
+    │   ├── books/              # 1,000 corpus text files
+    │   └── metadata.csv        # Book metadata
+    └── evaluation/
+        ├── queries.json
+        ├── qrels.json
+        ├── comparison_results.csv
+        ├── comparison_summary.json
+        └── retrieval_rankings.json
 ```
 
----
+## Corpus
 
-## Getting Started
+The included corpus contains:
 
-### Prerequisites
+- 1,000 synthetic book records and text files
+- 20 genres
+- 301 authors
+- 3 reading levels: beginner, intermediate, and advanced
+- Publication years from 1850 through 2026
+- English-language text
+- Metadata in `backend/ingestion/metadata.csv`
 
-- Python 3.11+
-- Node.js 18+
-- A free [MongoDB Atlas](https://mongodb.com/atlas) account
+These are generated test documents rather than the complete Project Gutenberg collection claimed by some earlier documentation.
 
----
+## Prerequisites
+
+- Python 3.11 or later
+- Node.js 18 or later
+- npm
+- A MongoDB Atlas cluster
+- Internet access the first time Sentence Transformers downloads the embedding model
+
+## Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/Bibliosearch.git
-cd Bibliosearch
+git clone https://github.com/Khyathi1/Bibilosearch.git
+cd Bibilosearch
 ```
 
----
+### 2. Configure MongoDB
 
-### 2. Backend setup
+Create a MongoDB Atlas cluster, database user, and network access rule. Then create `backend/.env`:
+
+```env
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/<database>?retryWrites=true&w=majority
+DB_NAME=bibliosearch
+COLLECTION_NAME=books
+EMBEDDING_MODEL=all-MiniLM-L6-v2
+VECTOR_INDEX=book_vector_index
+CHUNK_SIZE=500
+CHUNK_OVERLAP=50
+```
+
+Do not commit `.env` or MongoDB credentials. The root `.gitignore` excludes environment and secret files.
+
+### 3. Install backend dependencies
+
+From the repository root:
 
 ```bash
 cd backend
-
-# Create and activate virtual environment
-python -m venv venv
-venv\Scripts\activate          # Windows
-source venv/bin/activate       # Mac / Linux
-
-# Install dependencies
-pip install fastapi uvicorn pymongo sentence-transformers \
-            pypdf langchain langchain-community python-dotenv
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
----
-
-### 3. Configure MongoDB Atlas
-
-1. Create a free **M0 cluster** at [mongodb.com/atlas](https://mongodb.com/atlas)
-2. Under **Network Access** → add `0.0.0.0/0`
-3. Under **Database Access** → create a user with **Atlas Admin** role
-4. Click **Connect** → **Drivers** → copy the connection string
-
----
-
-### 4. Set up your `.env` file
-
-> ⚠️ **This file is not included in the repository.** Every person who clones this project must create their own `.env` file with their own MongoDB credentials. Never share or commit this file.
-
-Create a file called `.env` inside the `backend/` folder:
+On macOS or Linux:
 
 ```bash
-# Windows
-copy NUL backend\.env
-
-# Mac / Linux
-touch backend/.env
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Open it and add your credentials:
+### 4. Ingest the corpus
 
-```env
-# backend/.env
-
-# Your MongoDB Atlas connection string
-# Get this from: Atlas Dashboard → Connect → Drivers
-MONGODB_URI=mongodb+srv://<your_username>:<your_password>@cluster0.xxxxx.mongodb.net/bibliosearch?appName=Cluster0
-
-# The database name (keep this as-is)
-DB_NAME=bibliosearch
-```
-
-Replace:
-- `<your_username>` — the database user you created in Atlas
-- `<your_password>` — that user's password
-- `cluster0.xxxxx` — your actual cluster hostname from Atlas
-
-**Example of a real filled-in `.env`:**
-
-```env
-MONGODB_URI=mongodb+srv://john_doe:MySecurePass123@cluster0.ab1cd2.mongodb.net/bibliosearch?appName=Cluster0
-DB_NAME=bibliosearch
-```
-
-> 🔒 The `.env` file is listed in `.gitignore` and will never be pushed to GitHub. Each developer needs their own MongoDB Atlas account and their own credentials.
-
----
-
-### `.gitignore` — make sure `.env` is excluded
-
-Check that your `backend/.gitignore` (or root `.gitignore`) contains:
-
-```gitignore
-# Environment variables — never commit this
-.env
-
-# Python
-__pycache__/
-*.pyc
-venv/
-
-# Books folder (large files)
-backend/books/
-```
-
----
-
-### 5. Download books
-
-```bash
-python extractbooks/booksdownload.py
-```
-
-Downloads 110 public domain books from Project Gutenberg into `backend/books/`. Takes ~3 minutes.
-
----
-
-### 6. Run the ingestion pipeline
+Run the ingestion script from `backend/`:
 
 ```bash
 python ingest.py
 ```
 
-This will:
-1. Read and clean all 110 `.txt` files (strips Gutenberg headers/footers)
-2. Split each book into ~500-word overlapping chunks
-3. Generate 384-dimensional embeddings locally using `all-MiniLM-L6-v2`
-4. Upload all chunks with full metadata to MongoDB
+The script:
 
-> ⏱ Takes approximately 15–20 minutes. Uploads ~29,000 documents.
+1. Verifies every text file has matching metadata.
+2. Splits text into approximately 500-word chunks with 50-word overlap.
+3. Generates 384-dimensional embeddings locally.
+4. Inserts chunk documents into MongoDB.
+5. Prompts for confirmation before dropping the existing collection.
 
----
+Type `DELETE bibliosearch.books` when prompted to replace the collection.
 
-### 7. Create the Vector Search Index
+### 5. Create the Atlas Vector Search index
 
-In **MongoDB Atlas UI**:
-
-1. Go to **Atlas Search** → **Create Search Index**
-2. Select **Vector Search** → **Bring your own embeddings** → **JSON Editor**
-3. Choose database `bibliosearch`, collection `books`
-4. Set index name to `book_vector_index`
-5. Paste the following definition:
+In MongoDB Atlas, open **Atlas Search**, create a **Vector Search** index on database `bibliosearch` and collection `books`, and use this definition:
 
 ```json
 {
@@ -259,168 +224,173 @@ In **MongoDB Atlas UI**:
       "similarity": "cosine"
     },
     { "type": "filter", "path": "genre" },
+    { "type": "filter", "path": "author" },
     { "type": "filter", "path": "year_published" },
-    { "type": "filter", "path": "language" },
     { "type": "filter", "path": "reading_level" },
-    { "type": "filter", "path": "author" }
+    { "type": "filter", "path": "keywords" },
+    { "type": "filter", "path": "book_title" }
   ]
 }
 ```
 
-6. Click **Create** and wait for status → **Active**
+Name the index `book_vector_index`, or change `VECTOR_INDEX` in `backend/.env` to match a different name. Wait until the index status is ready before starting searches.
 
----
-
-### 8. Start the backend
+### 6. Start the backend
 
 ```bash
 cd backend
 python -m uvicorn main:app --reload --port 8000
 ```
 
-- API: `http://localhost:8000`
-- Interactive docs: `http://localhost:8000/docs`
+- API: <http://localhost:8000>
+- Swagger UI: <http://localhost:8000/docs>
+- ReDoc: <http://localhost:8000/redoc>
 
----
+### 7. Start the frontend
 
-### 9. Start the frontend
+In a second terminal:
 
 ```bash
 cd frontend
 npm install
-npm start
+npm run dev
 ```
 
-- App: `http://localhost:3000`
+Open the Vite URL printed in the terminal, normally <http://localhost:5173>.
 
-> Keep both terminals running simultaneously.
-
----
-
-## API Reference
-
-### `POST /search`
-
-Search books by semantic query with optional metadata filters.
-
-**Request body:**
-
-```json
-{
-  "query": "revenge and betrayal",
-  "genre": ["thriller", "classic"],
-  "reading_level": "intermediate",
-  "year_min": 1800,
-  "year_max": 1920,
-  "author": "Dumas",
-  "top_k": 10
-}
-```
-
-**Response:**
-
-```json
-{
-  "query": "revenge and betrayal",
-  "count": 10,
-  "results": [
-    {
-      "book_title": "The Count of Monte Cristo",
-      "author": "Alexandre Dumas",
-      "genre": ["adventure", "thriller"],
-      "year_published": 1844,
-      "reading_level": "intermediate",
-      "chunk_text": "...",
-      "score": 0.847
-    }
-  ]
-}
-```
-
-### `GET /filters`
-
-Returns all valid filter values for the UI.
+## API
 
 ### `GET /`
 
 Health check.
 
----
-
-## MongoDB Document Schema
-
-Each ingested chunk is stored as:
-
 ```json
 {
-  "_id":            "ObjectId",
-  "book_title":     "Dracula",
-  "author":         "Bram Stoker",
-  "genre":          ["horror", "gothic"],
-  "year_published": 1897,
-  "language":       "English",
-  "reading_level":  "intermediate",
-  "chunk_index":    12,
-  "chunk_text":     "The castle is on the very edge of a terrific precipice...",
-  "embedding":      [0.023, -0.841, 0.204, ...]
+  "message": "BiblioSearch API is running"
 }
 ```
 
----
+### `GET /filters`
 
-## Book Collection
+Returns distinct genres, authors, reading levels, languages, keywords, and the publication-year range.
 
-110 books across 12 genres, all public domain via Project Gutenberg:
+### `GET /genres`
 
-| Genre | Count | Notable Titles |
-|---|---|---|
-| Horror & Gothic | 10 | Dracula, Frankenstein, Carmilla, Lovecraft |
-| Sci-Fi | 12 | H.G. Wells × 5, Jules Verne × 3, Burroughs × 3 |
-| Adventure | 12 | Treasure Island, Monte Cristo, Three Musketeers |
-| Mystery & Detective | 10 | Sherlock Holmes × 4, Wilkie Collins × 2 |
-| Romance & Classic | 12 | Jane Austen × 4, Brontë sisters, Tolstoy |
-| Mythology & Epic | 6 | Homer, Virgil, Ovid, Dante, Beowulf |
-| Philosophy | 10 | Dostoevsky × 4, Nietzsche × 2, Plato |
-| Fantasy & Children | 8 | Lewis Carroll, Baum, Barrie, Kipling |
-| Historical Fiction | 8 | Dickens × 4, Victor Hugo, Walter Scott |
-| Satire & Humor | 6 | Mark Twain, Swift, Voltaire, Chesterton |
-| War & Political | 6 | Sun Tzu, Machiavelli, Plato, Marx |
-| Poetry & Stories | 10 | Poe, Whitman, Grimm, Andersen, Arabian Nights |
+Returns the available genres.
 
----
+### `POST /search`
 
-## How RAG Works Here
+Runs an exact title lookup or semantic vector search.
 
-```
-1. INGESTION (one-time)
-   Book text → clean → split into 500-word chunks
-   → embed each chunk (all-MiniLM-L6-v2, 384 dims)
-   → store { text, embedding, metadata } in MongoDB
-
-2. QUERY (real-time)
-   User types "dragons and ancient prophecies"
-   → embed query with same model
-   → cosine similarity search over 29,281 embeddings
-   → apply metadata filters (genre, year, etc.)
-   → deduplicate: one result per book (best chunk wins)
-   → return top 10 with relevance scores
+```json
+{
+  "query": "artificial intelligence and futuristic societies",
+  "title": null,
+  "genres": ["Science Fiction"],
+  "author": null,
+  "year_min": 1900,
+  "year_max": 2026,
+  "reading_levels": ["advanced"],
+  "keywords": ["artificial intelligence"],
+  "top_k": 10
+}
 ```
 
----
+Set `title` instead of `query` for an exact, case-insensitive title lookup.
 
-## Roadmap
+Example response:
 
-- [ ] Book cover images from Open Library API
-- [ ] Save and export favourite results
-- [ ] "More like this" — similar book recommendations
-- [ ] Full book detail page with chapter navigation
-- [ ] Deploy frontend to Vercel
-- [ ] Deploy backend to Railway or Render
+```json
+{
+  "query": "artificial intelligence and futuristic societies",
+  "title": null,
+  "count": 10,
+  "results": [
+    {
+      "book_id": "SYN0003",
+      "book_title": "The Endless Compass of the Blue Coast (0003)",
+      "author": "Cameron Chen",
+      "genre": "Science Fiction",
+      "year_published": 1885,
+      "reading_level": "beginner",
+      "language": "English",
+      "description": "A synthetic science fiction work.",
+      "keywords": ["future societies", "space travel"],
+      "chunk_text": "Matching passage text...",
+      "chunk_index": 4,
+      "score": 0.82
+    }
+  ]
+}
+```
 
----
+The title, query, and metadata fields are optional, but the request must include a non-empty query or title.
 
-## License
+## How Search Works
 
-All books are public domain, sourced from [Project Gutenberg](https://gutenberg.org).
+1. A book is split into overlapping text chunks during ingestion.
+2. Each chunk receives a 384-dimensional embedding.
+3. The chunk document is stored with book metadata.
+4. The user's query is embedded with the same model.
+5. Atlas Vector Search retrieves the closest chunks using cosine similarity.
+6. MongoDB metadata filters restrict results.
+7. BiblioSearch keeps only the highest-ranked chunk for each book.
 
-Application code is licensed under the [MIT License](LICENSE).
+## Evaluation
+
+The backend includes scripts for comparing BM25 with dense vector retrieval:
+
+```bash
+cd backend
+python prepare_evaluation.py
+python evaluation_runner.py
+python make_judgment_pool.py
+```
+
+- `prepare_evaluation.py` creates fixed queries and metadata-derived relevance judgments.
+- `evaluation_runner.py` measures Recall@5, MRR@10, nDCG@10, and median latency.
+- `make_judgment_pool.py` combines BM25 and dense rankings for manual review.
+
+The existing comparison summary reports a sample run of:
+
+| System | Recall@5 | MRR@10 | nDCG@10 | Median latency |
+| --- | ---: | ---: | ---: | ---: |
+| BM25 | 0.07 | 1.0 | 0.9931 | 1.31 ms |
+| Dense | 0.07 | 1.0 | 0.9864 | 65.65 ms |
+
+These values are evaluation artifacts and may change with the corpus, index, hardware, or MongoDB configuration.
+
+## Useful Commands
+
+```bash
+# Frontend development server
+cd frontend && npm run dev
+
+# Frontend production build
+cd frontend && npm run build
+
+# Frontend lint
+cd frontend && npm run lint
+
+# Backend API
+cd backend && python -m uvicorn main:app --reload --port 8000
+
+# Ingest and replace the MongoDB collection
+cd backend && python ingest.py
+
+# Corpus inspection
+cd backend && python inspect_corpus.py
+
+# BM25 smoke test
+cd backend && python bm25_search.py
+```
+
+## Troubleshooting
+
+- **`MONGODB_URI is missing from backend/.env`**: verify the environment file location and variable name.
+- **MongoDB connection timeout**: confirm the Atlas network access rule and database credentials.
+- **Vector search fails**: verify the index name, `embedding` vector field, 384 dimensions, cosine similarity, filter fields, and READY status.
+- **Frontend cannot connect**: ensure FastAPI is running on port 8000 and check the browser console for CORS or network errors.
+- **No filter values are returned**: confirm that ingestion completed and `DB_NAME` / `COLLECTION_NAME` match the database and collection used by the frontend.
+- **Model download is slow**: Sentence Transformers downloads `all-MiniLM-L6-v2` during the first use.
+
